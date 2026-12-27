@@ -41,7 +41,7 @@ Las vistas WebP se capturaron desde el lienzo con movimiento reducido y 60 000 g
 
 La vista inicial conserva la composición original. La cámara gira alrededor del origen local con una inclinación limitada a 28–76° sobre el horizonte. Su radio de 4200 m deja la cámara al menos 1971 m por encima de la cota de referencia de 500 m. El zoom ortográfico modifica el campo visible entre 0,8× y 1,6× en pasos de 0,2×. La flecha circular recupera la vista inicial por el recorrido angular más corto.
 
-El arrastre se activa a partir de 6 píxeles CSS. La cámara sigue el gesto con amortiguación exponencial de 65 ms y termina de asentarse al soltar. Una nueva pulsación detiene ese movimiento en la vista actual. Durante el arrastre se anulan la energía del tremor y el impulso. El raycast usa la proyección y la matriz actualizadas de la cámara. En pausa y con movimiento reducido la cámara responde directamente, sin inercia. Los ajustes se encuentran en `src/config.js` y la gestión de gestos en `src/orbit.js`.
+El arrastre se activa a partir de 6 píxeles CSS. La cámara sigue el gesto con amortiguación exponencial de 65 ms y termina de asentarse al soltar. Una nueva pulsación detiene ese movimiento en la vista actual. Durante el arrastre se anulan la energía del tremor y el impulso. El raycast usa la proyección y la matriz actualizadas de la cámara. En pausa y con movimiento reducido la cámara responde directamente, sin inercia. Los ajustes se encuentran en `src/profiles/la-corona.js` y la gestión de gestos en `src/orbit.js`.
 
 Se verificó la compilación y la vista previa. En Edge con Playwright a 900 × 600, un arrastre cambió el azimut de 32° a −16° y la inclinación de 48° a 58° sin activar tremor ni impulso. Tras acercar a 1,2×, el centro del tremor se proyectó en el píxel 380, 290 y el impulso en 410, 340, coincidiendo con el puntero. La rueda desplazó la página 74 px. Se comprobaron los límites de inclinación y zoom, los botones, el restablecimiento y la navegación por teclado con movimiento reducido.
 
@@ -62,3 +62,13 @@ Se retiraron la pausa, el panel, la ayuda visible y los botones de cámara. Se c
 - Edge headless con SwiftShader a 1200 × 800 registró aproximadamente 9, 10 y 12 dibujos por segundo durante un impulso breve con 60 000, 35 000 y 15 000 granos, respectivamente. Son muestras de alrededor de un segundo. La fluidez en ese entorno quedó por debajo del objetivo.
 
 Queda pendiente la revisión artística de HGR y la medición en teléfonos físicos. Antes de publicar se deberá confirmar la atribución completa del producto y su fecha de captura.
+
+## Refactorización de perfiles
+
+La rama `refactor/perfiles` parte de `62b4fc2`. El motor recibe el perfil seleccionado y la órbita recibe su configuración de cámara. La Corona conserva el paso 3 y el desplazamiento 1. Sobre 296 × 333 muestras se obtienen 99 × 111 vértices de impacto.
+
+Con Node 24.13.0 se compararon los atributos e índices con el commit original. Coincidieron los 98 568 vértices del relieve, los 10 989 de impactos, los 60 000 granos, los 22 000 extremos de segmentos y las 1 989 partículas de polvo.
+
+La compilación pasó. En Edge headless con SwiftShader y Playwright, se sirvió dist mediante interceptación bajo /g/. Las capturas del lienzo a 900 × 600 con movimiento reducido coincidieron para el perfil predeterminado, el explícito y uno desconocido. Una captura posterior quedó bloqueada. Se verificaron por matrices y valores WebGL el giro, el zoom, Inicio, el arrastre, el tremor, la pulsación y el retorno. Sin WebGL se cargaron las vistas horizontal y vertical a 900 × 600 y 390 × 844.
+
+Quedan pendientes los movimientos automáticos y otros terrenos. Esta revisión no incluyó mediciones de rendimiento ni pruebas en dispositivos físicos.

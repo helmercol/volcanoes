@@ -21,6 +21,14 @@ npm.cmd run preview -- --port 4333
 
 El directorio `dist/` contiene la pieza completa. Sírvelo por HTTP desde la raíz o una subcarpeta con la barra final. Vite usa rutas relativas. El navegador carga los datos locales mediante fetch.
 
+## Perfiles
+
+La Corona se abre por defecto. Puedes elegirla con `?perfil=la-corona`. Si el identificador es desconocido, se usa La Corona. El selector funciona al cargar la página y conserva la interfaz sin controles visibles.
+
+Para incorporar otro perfil, registra su identificador y objeto en `src/profiles/index.js`. Usa como referencia `src/profiles/la-corona.js`. El perfil contiene los ajustes artísticos, los textos, los nombres del manifiesto, el binario y las vistas WebP en `public/terrain/`. El motor espera alturas Int16 little-endian en metros, con columnas hacia el este y filas hacia el sur.
+
+La malla de impactos toma muestras desde el índice `offset` en ambos ejes, cada `stride` celdas. Usa un desplazamiento entero no negativo y un paso entero positivo que deje al menos dos muestras por eje. El motor calcula las dimensiones a partir del manifiesto.
+
 ## Revisión
 
 - Mueve el cursor sobre la ladera clara a la izquierda del cráter y detente. Observa el temblor, los fragmentos que se separan y el retorno.
@@ -33,7 +41,7 @@ El directorio `dist/` contiene la pieza completa. Sírvelo por HTTP desde la ra�
 
 ## Material y documentación
 
-El GeoTIFF y la petición original están en `assets/terrain/`. El script de preparación comprueba el SHA-256 antes de leer el archivo. Los datos derivados y los créditos se encuentran en `public/terrain/`. El ajuste artístico está en `src/config.js`.
+El GeoTIFF y la petición original están en `assets/terrain/`. El script de preparación comprueba el SHA-256 antes de leer el archivo. Los datos derivados y los créditos se encuentran en `public/terrain/`. El ajuste artístico está en `src/profiles/la-corona.js`.
 
 - [Dirección artística](docs/01_DIRECCION_ARTISTICA.md)
 - [Especificación técnica](docs/02_ESPECIFICACION_TECNICA.md)

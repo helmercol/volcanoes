@@ -1,5 +1,4 @@
 import * as THREE from 'three'
-import { art } from './config.js'
 import { loadTerrain } from './terrain.js'
 
 const vertexShader = `
@@ -54,8 +53,9 @@ void main() {
   gl_FragColor = vec4(mix(background, pigment, clamp(level,0.,1.)), 1.);
 }`
 
-export async function createScene(canvas, context) {
-  const { mesh, surface, grains } = await loadTerrain()
+export async function createScene(canvas, context, profile) {
+  const { art } = profile
+  const { mesh, surface, grains } = await loadTerrain(profile)
   const renderer = new THREE.WebGLRenderer({ canvas, context, antialias: false })
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 10000)
   const scene = new THREE.Scene()

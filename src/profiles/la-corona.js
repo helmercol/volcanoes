@@ -1,4 +1,4 @@
-export const art = {
+const art = {
   background: '#111310',
   stone: '#e8e2d3',
   cactus: '#8fae73',
@@ -16,4 +16,14 @@ export const art = {
     { grains: 60000, ratio: 1.5 }
   ],
   tremor: 5, spread: 31, radius: 300, decay: 0.24, pulseDuration: 1.15
+}
+
+export const laCorona = {
+  art,
+  terrain: { manifest: 'corona.json', heights: 'corona.bin' },
+  views: { landscape: 'corona.webp', portrait: 'vertical.webp' },
+  impacts: { stride: 3, offset: 1 },
+  name: 'La Corona',
+  coordinates: '29.1845° N · 13.4834° O',
+  description: 'Relieve de La Corona en puntos y fragmentos de retícula, con el cráter visto en oblicuo.'
 }

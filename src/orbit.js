@@ -1,10 +1,7 @@
-import { art } from './config.js'
-
-const view = art.view
 const clamp = (value, [min, max]) => Math.max(min, Math.min(max, value))
-const initial = { azimuth: view.azimuth, elevation: view.elevation, zoom: 1 }
 
-export function createOrbit(canvas, on, aim, invalidate, suspend, pulse, hover, immediate) {
+export function createOrbit(view, canvas, on, aim, invalidate, suspend, pulse, hover, immediate) {
+  const initial = { azimuth: view.azimuth, elevation: view.elevation, zoom: 1 }
   const current = { ...initial }
   const target = { ...initial }
   let gesture

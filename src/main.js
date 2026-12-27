@@ -1,15 +1,27 @@
 import { createScene } from './render.js'
-import { art } from './config.js'
+import { selectProfile } from './profiles/index.js'
 import { createOrbit } from './orbit.js'
 
+const profile = selectProfile(new URLSearchParams(location.search).get('perfil'))
+const { art, name, views } = profile
+const path = import.meta.env.BASE_URL + 'terrain/'
+document.title = name + ' · Lanzarote, materia digital — Galvis Editorial'
+document.querySelector('#title').lastChild.textContent = ' ' + name
+document.querySelector('.coordinates').textContent = profile.coordinates
+const image = document.querySelector('#description')
+image.alt = profile.description
+document.querySelector('picture source').srcset = path + views.portrait
+image.src = path + views.landscape
+
 const canvas = document.querySelector('canvas')
+canvas.setAttribute('aria-label', 'Explorar ' + name)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const context = canvas.getContext('webgl2')
 if (context) {
   try {
-    start(await createScene(canvas, context))
+    start(await createScene(canvas, context, profile))
   } catch (error) {
-    console.error('La Corona · vista estática', error)
+    console.error(name + ' · vista estática', error)
   }
 }
 
@@ -119,7 +131,7 @@ function start(scene) {
     uniforms.origin.value.copy(point)
     uniforms.pulse.value = 0
   }
-  const orbit = createOrbit(canvas, on, scene.aim, invalidate, suspend, pulse, hover, () => !active())
+  const orbit = createOrbit(art.view, canvas, on, scene.aim, invalidate, suspend, pulse, hover, () => !active())
   on(reduced, 'change', update)
   on(window, 'resize', resize)
   on(document, 'visibilitychange', () => {

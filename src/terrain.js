@@ -1,12 +1,11 @@
 import * as THREE from 'three'
-import { art } from './config.js'
 
-export async function loadTerrain() {
+export async function loadTerrain({ art, terrain, impacts }) {
   const path = import.meta.env.BASE_URL + 'terrain/'
-  const [info, bytes] = await Promise.all(['corona.json', 'corona.bin'].map(async name => {
+  const [info, bytes] = await Promise.all([terrain.manifest, terrain.heights].map(async (name, index) => {
     const response = await fetch(path + name)
     if (!response.ok) throw new Error(name + ' HTTP ' + response.status)
-    return name.endsWith('json') ? response.json() : response.arrayBuffer()
+    return index === 0 ? response.json() : response.arrayBuffer()
   }))
   const { width, height, stepEast, stepSouth } = info
   if (bytes.byteLength !== width * height * 2) throw new Error('Tamaño de relieve incorrecto')
@@ -32,16 +31,21 @@ export async function loadTerrain() {
     shade[i] *= (0.2 + light ** 1.85) * (0.25 + altitude * 0.75)
   }
   mesh.setAttribute('tone', new THREE.BufferAttribute(shade, 1))
-  const surface = new THREE.PlaneGeometry(1, 1, 98, 110)
+  const { stride, offset } = impacts
+  const columns = Math.ceil((width - offset) / stride)
+  const rows = Math.ceil((height - offset) / stride)
+  const surface = new THREE.PlaneGeometry(1, 1, columns - 1, rows - 1)
   for (let i = 0; i < surface.attributes.position.count; i++) {
-    const index = (Math.floor(i / 99) * 3 + 1) * width + (i % 99) * 3 + 1
+    const x = (i % columns) * stride + offset
+    const z = Math.floor(i / columns) * stride + offset
+    const index = z * width + x
     vector.fromBufferAttribute(position, index)
     surface.attributes.position.setXYZ(i, vector.x, vector.y, vector.z)
   }
-  return { mesh, surface, grains: scatter(mesh, width, height) }
+  return { mesh, surface, grains: scatter(mesh, width, height, art) }
 }
 
-function scatter(mesh, width, height) {
+function scatter(mesh, width, height, art) {
   let seed = art.seed
   function random() {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
