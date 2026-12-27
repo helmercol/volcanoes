@@ -1,0 +1,73 @@
+{
+  "title": "La Corona, Lanzarote — recorte de alturas para Galvis Editorial",
+  "status": "source_downloaded_and_inspected; web_derivative_not_yet_generated",
+  "provider": "Instituto Geográfico Nacional / Sistema Cartográfico Nacional",
+  "service": "https://servicios.idee.es/wcs-inspire/mdt",
+  "service_metadata": "https://www.idee.es/csw-codsi-idee/srv/api/records/spaignwcs_mdt",
+  "request_url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion4258_5&subset=long%28-13.515%2C-13.475%29&subset=lat%2829.16%2C29.205%29&format=image%2Ftiff",
+  "request_coverage_id": "Elevacion4258_5",
+  "download_date": "2026-12-26",
+  "capture_date": null,
+  "capture_date_note": "No identificada en el GeoTIFF recibido; no confundir con fecha de descarga.",
+  "license": "CC BY 4.0 scne.es",
+  "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+  "raw_file": "la-corona-source.tif",
+  "sha256": "fafebce4cc33c7b132f3ada815812f2641d8360d44e50e070e61a39a73387658",
+  "size_bytes": 1776642,
+  "format": "GeoTIFF",
+  "band_count": 1,
+  "width": 888,
+  "height": 999,
+  "sample_format": "signed integer",
+  "bits_per_sample": 16,
+  "raster_type": "PixelIsArea",
+  "crs_from_geotiff": "EPSG:4326",
+  "crs_name": "WGS 84",
+  "crs_note": "El identificador de cobertura contiene 4258, pero las etiquetas del archivo recibido declaran 4326.",
+  "bounds_edges_lon_lat": {
+    "west": -13.515,
+    "south": 29.16,
+    "east": -13.475,
+    "north": 29.205
+  },
+  "pixel_scale_deg": {
+    "longitude": 4.504504504504602e-05,
+    "latitude": 4.50450450450467e-05
+  },
+  "tiepoint": {
+    "column": 0,
+    "row": 0,
+    "longitude": -13.515,
+    "latitude": 29.205
+  },
+  "row_order": "north_to_south",
+  "column_order": "west_to_east",
+  "sample_location_note": "Para centros de píxel: lon=west+(col+0.5)*pixel_scale_longitude; lat=north-(row+0.5)*pixel_scale_latitude.",
+  "elevation_unit": "metres",
+  "vertical_reference_note": "El catálogo del servicio describe altitudes ortométricas; el archivo recibido no aporta una identificación vertical más precisa.",
+  "nodata_explicit": null,
+  "zero_values": "Conservar. No tratarlos automáticamente como NoData.",
+  "minimum_elevation": 0,
+  "maximum_elevation": 604,
+  "validation": {
+    "http_status": 200,
+    "mime_type": "image/tiff",
+    "file_signature": "TIFF",
+    "finite_values": true,
+    "within_plausible_elevation_range": true,
+    "visual_inspection": "Vista de control del relieve revisada: se distingue el cráter de La Corona y contexto de terreno."
+  },
+  "artistic_focus_suggestion": {
+    "longitude": -13.484,
+    "latitude": 29.1845,
+    "status": "aproximación visual para orientar la cámara; no es una coordenada topográfica certificada"
+  },
+  "web_preparation": {
+    "pending": true,
+    "preserve_numeric_elevations": true,
+    "respect_latitude_longitude_metric_scale": true,
+    "preserve_north_south_orientation": true,
+    "preserve_original": true
+  },
+  "alterations_to_raw_file": []
+}

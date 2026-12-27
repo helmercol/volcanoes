@@ -1,0 +1,41 @@
+{
+  "width": 296,
+  "height": 333,
+  "stepEast": 13.14422414944508,
+  "stepSouth": 14.978213752119022,
+  "bounds": {
+    "west": -13.515,
+    "south": 29.16,
+    "east": -13.475,
+    "north": 29.205
+  },
+  "crs": "EPSG:4326",
+  "axes": "x east, y up, z south; row-major north to south, west to east",
+  "format": "Int16 LE metres, centre of each 3x3 block, NoData absent, zeros retained",
+  "original": {
+    "min": 0,
+    "max": 604,
+    "zeros": 79087,
+    "peak": [
+      657,
+      476
+    ]
+  },
+  "sampled": {
+    "min": 0,
+    "max": 603,
+    "zeros": 8799,
+    "peak": [
+      218,
+      158
+    ]
+  },
+  "sha256": "6181a3554395f35c1a2b6dc188f695da2d2066a8bbc827d09853346bd51997ef",
+  "sourceSha256": "fafebce4cc33c7b132f3ada815812f2641d8360d44e50e070e61a39a73387658",
+  "provider": "Instituto Geográfico Nacional / Sistema Cartográfico Nacional",
+  "request": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion4258_5&subset=long%28-13.515%2C-13.475%29&subset=lat%2829.16%2C29.205%29&format=image%2Ftiff",
+  "license": "CC BY 4.0 scne.es",
+  "downloaded": "2026-12-26",
+  "captured": null,
+  "treatment": "Galvis Editorial"
+}

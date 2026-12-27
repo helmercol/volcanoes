@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111310">
+  <link rel="icon" href="data:,">
+  <title>La Corona · Lanzarote, materia digital — Galvis Editorial</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main>
+    <section aria-labelledby="title" aria-describedby="description">
+      <picture>
+        <source media="(orientation: portrait)" srcset="./terrain/vertical.webp">
+        <img id="description" src="./terrain/corona.webp" alt="Relieve de La Corona en puntos y fragmentos de retícula, con el cráter visto en oblicuo.">
+      </picture>
+      <canvas tabindex="0" aria-label="Explorar La Corona" aria-describedby="instructions" hidden></canvas>
+      <span id="instructions" class="sr-only">Usa las flechas para girar e inclinar la vista, más y menos para el zoom, Inicio para volver a la vista inicial e Intro o Espacio para lanzar un impulso.</span>
+      <div class="caption">
+        <h1 id="title"><span>Lanzarote</span> La Corona</h1>
+        <span class="coordinates">29.1845° N · 13.4834° O</span>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>Datos de relieve · <a href="https://www.idee.es/csw-codsi-idee/srv/api/records/spaignwcs_mdt">IGN / SCNE</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+    <span>Tratamiento gráfico · Galvis Editorial</span>
+  </footer>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
